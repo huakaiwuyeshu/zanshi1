@@ -34,8 +34,164 @@ svg{display:block;flex-shrink:0}button svg{pointer-events:none}[hidden]{display:
 .preview-context{width:375px;margin-top:16px;border:1px solid #e3e7ee;border-radius:9px;background:#ffffff90;padding:13px 15px;color:#8c97a8;font-size:11px}.context-title{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}.context-title strong{font-size:11px;font-weight:500;color:#718096}.context-title span{font-size:10px;color:#a0aab8}.context-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.context-chip{font-size:10px;background:#f0f3f8;color:#71839f;padding:3px 7px;border-radius:4px}.context-rules{font-size:10px;line-height:1.7;margin-top:7px;color:#a3adbb}
 .toast{position:fixed;top:90px;left:50%;transform:translate(-50%,-8px);z-index:100;background:#fff;border:1px solid #e1e9f1;border-radius:7px;box-shadow:0 8px 25px #1e38561a;padding:11px 18px;color:#576b85;display:flex;align-items:center;gap:8px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;max-width:650px}.toast.visible{opacity:1;transform:translate(-50%,0)}.toast.success{color:#3b9e71}.toast.error{color:#df6068}
 .copy-dialog{border:0;border-radius:12px;padding:0;width:440px;max-width:90vw;color:var(--text);box-shadow:0 20px 90px #10264430}.copy-dialog::backdrop{background:#20334d45;backdrop-filter:blur(2px)}.dialog-header{display:flex;align-items:center;justify-content:space-between;padding:19px 23px;border-bottom:1px solid var(--line)}.dialog-header h3{margin:0;font-size:16px;font-weight:600}.dialog-close{border:0;background:none;font-size:21px;color:#9ba7b7}.dialog-body{padding:20px 23px}.dialog-body p{color:#8b96a6;font-size:12px;margin:0 0 15px;line-height:1.9}.copy-summary{background:#f6f8fb;border:1px solid #e8edf5;border-radius:5px;padding:11px;margin-top:12px;color:#8b98ab;font-size:11px;line-height:1.9}.copy-summary b{color:#5e7290;font-weight:500}.dialog-footer{padding:14px 23px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}.dialog-footer .btn:disabled{background:#afcafa;border-color:#afcafa;color:#fff;box-shadow:none}
-@media(min-width:1600px){.workspace{grid-template-columns:minmax(810px,1.5fr) minmax(460px,1fr);gap:36px}.form-content{padding:25px 30px}.form-row{grid-template-columns:105px minmax(0,1fr)}.checkbox-group.devices{grid-template-columns:repeat(5,minmax(0,1fr))}.tab-form{padding:19px 19px 17px}.rule-grid{gap:16px}.tab-section{padding:15px}.type-options .hint-inline{max-width:none}}
-@media(max-width:1380px){.toolbar{padding:0 23px;gap:12px}.brand h1{font-size:17px}.examples{gap:6px}.btn.sample{padding:0 9px}.workspace{padding:20px 22px 26px;gap:22px;grid-template-columns:minmax(710px,1.7fr) minmax(395px,1fr)}.editor{top:98px;height:calc(100vh - 118px)}.form-content{padding:21px 21px 25px}.form-row{gap:10px;grid-template-columns:88px minmax(0,1fr)}.tab-section{padding:11px}.tab-form{padding:16px 11px}.tab-small-row{grid-template-columns:72px minmax(0,1fr)}.inline-field{grid-template-columns:73px minmax(0,1fr)}.tab-small-row .radio-group{gap:12px}.child-container{margin:0 10px 10px;padding:0 8px 8px}.child-container .tab-form{padding:13px 9px}.tab-strip{padding:0 9px;gap:6px}}
+.preview-head{width:375px;min-height:36px;height:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.preview-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.device-switch{display:inline-flex;padding:2px;border-radius:7px;background:#e9edf5;border:1px solid #dde3ee;gap:2px}
+.device-btn{border:0;background:transparent;height:26px;padding:0 10px;border-radius:5px;font-size:11px;font-weight:500;color:#687489;white-space:nowrap}
+.device-btn:hover{color:#283449}
+.device-btn.active{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 3px #1e325414}
+.btn-mini{height:30px;padding:0 10px;border:1px solid #dbe1ea;background:#fff;border-radius:6px;font-size:11px;font-weight:500;color:#556277;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.btn-mini:hover{border-color:#8ab2ff;color:var(--blue);background:#f9fbff}
+.workspace.pc-mode{max-width:1840px;grid-template-columns:minmax(470px,0.74fr) minmax(760px,1.46fr);gap:22px}
+.workspace.pc-mode .preview-column{align-items:stretch}
+.workspace.pc-mode .preview-head,.workspace.pc-mode .preview-context{width:100%}
+.workspace.pc-mode .phone{display:none}
+.workspace.pc-expanded{max-width:1280px;grid-template-columns:1fr}
+.workspace.pc-expanded .editor{display:none}
+.workspace.pc-mode .form-content{padding:18px 16px 22px}
+.workspace.pc-mode .form-row{grid-template-columns:74px minmax(0,1fr);gap:10px}
+.workspace.pc-mode .type-options{flex-wrap:wrap;gap:8px 16px}
+.workspace.pc-mode .support-head,.workspace.pc-mode .support-row{grid-template-columns:minmax(0,1.25fr) 62px minmax(0,1fr) 62px;gap:6px}
+.workspace.pc-mode .support-head{padding-right:0}
+.workspace.pc-mode .support-action{width:26px;height:26px;font-size:18px}
+.workspace.pc-mode .tab-section{padding:11px}
+.workspace.pc-mode .tab-form{padding:14px 11px}
+.workspace.pc-mode .tab-main-fields{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.workspace.pc-mode .inline-field,.workspace.pc-mode .tab-small-row{grid-template-columns:66px minmax(0,1fr);gap:6px}
+.workspace.pc-mode .tab-small-row .radio-group{gap:10px}
+.workspace.pc-mode .rule-grid{gap:8px}
+.workspace.pc-mode .head-uploads{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.workspace.pc-mode .checkbox-group.devices{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}
+.pc-browser{display:none;width:100%;background:#fff;border:1px solid #dce2ec;border-radius:12px;box-shadow:0 16px 40px #25365212,0 3px 10px #2536520a;overflow:hidden;flex-direction:column}
+.workspace.pc-mode .pc-browser{display:flex}
+.pc-chrome{height:40px;padding:0 14px;background:#f7f9fc;border-bottom:1px solid #e7ebf2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.pc-dots{display:flex;align-items:center;gap:6px;flex-shrink:0}.pc-dots i{width:9px;height:9px;border-radius:50%;display:block;background:#dfe5ef}.pc-dots i:nth-child(1){background:#ff7a7a}.pc-dots i:nth-child(2){background:#ffd066}.pc-dots i:nth-child(3){background:#6bd48a}
+.pc-url{flex:1;min-width:0;max-width:390px;height:25px;border-radius:6px;background:#fff;border:1px solid #e5e9f1;padding:0 10px;display:flex;align-items:center;gap:6px;color:#8a95a8;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pc-view-switch{display:inline-flex;padding:2px;border-radius:6px;background:#eaeff6;gap:2px;flex-shrink:0}
+.pc-view-btn{border:0;background:transparent;height:24px;padding:0 9px;border-radius:4px;font-size:11px;color:#69758b;white-space:nowrap}
+.pc-view-btn:hover{color:#283449}
+.pc-view-btn.active{background:#fff;color:#e83a61;font-weight:600;box-shadow:0 1px 2px #1c2c4a12}
+.pc-scroll{height:calc(100vh - 255px);min-height:610px;max-height:790px;overflow-y:auto;overscroll-behavior:contain;background:#f6f7fa;scrollbar-width:thin;scrollbar-color:#d5dce7 transparent}
+.pc-page{padding:16px 18px 26px}
+.pc-page.pc-detail-page{padding:0 0 26px}
+.pc-crumb{height:36px;padding:0 18px;background:#fff;border-bottom:1px solid #eff1f5;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:#8c95a6}
+.pc-back-btn{border:0;background:none;color:#4a5568;font-size:11px;font-weight:500;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:5px}
+.pc-back-btn:hover{background:#f3f5fa;color:#e83a61}
+.pc-crumb-path{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-crumb-path b{color:#353d4d;font-weight:600}
+.pc-hero-banner{position:relative;height:106px;overflow:hidden;background:linear-gradient(95deg,#fff0e2 0%,#ffe5cc 38%,#ffe9d6 70%,#ffdfb8 100%);display:flex;align-items:center;padding:0 28px}
+.pc-hero-banner.one-theme{background:linear-gradient(95deg,#ffedf4 0%,#ffd8e9 46%,#ecd8ff 100%)}
+.pc-hero-banner:after{content:"";position:absolute;right:40px;top:-24px;width:240px;height:150px;background:radial-gradient(circle,#ffffff66 0,transparent 68%);pointer-events:none}
+.pc-hero-upload{width:100%;height:112px;object-fit:cover;display:block}
+.pc-hero-art{width:84px;height:84px;object-fit:contain;margin-right:16px;flex-shrink:0;filter:drop-shadow(0 6px 12px #7c4a3c22)}
+.pc-hero-title-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1;min-width:0}
+.pc-hero-title{margin:0;font-size:25px;font-weight:800;letter-spacing:.5px;color:#542718;line-height:1.2}
+.pc-hero-banner.one-theme .pc-hero-title{color:#6a2e5c}
+.pc-hero-badge{font-size:12px;font-weight:600;color:#8e411a;background:linear-gradient(90deg,#ffe9cd,#fff3e0);border:1px solid #f4c694;padding:4px 12px;border-radius:16px;white-space:nowrap}
+.pc-hero-banner.one-theme .pc-hero-badge{color:#9a3668;background:#ffffffb8;border-color:#f2b5d0}
+.pc-hero-hint{margin-left:auto;font-size:11px;color:#996953;background:#ffffff7a;padding:4px 10px;border-radius:12px;white-space:nowrap;position:relative;z-index:1}
+.pc-detail-body{padding:0 18px}
+.pc-detail-body.overlap{margin-top:-12px;position:relative;z-index:2}
+.pc-detail-body.no-hero{padding-top:14px}
+.pc-card{background:#fff;border-radius:10px;border:1px solid #eef0f5;box-shadow:0 2px 10px #1f2d4506;overflow:hidden}
+.pc-single-tabs{display:flex;align-items:center;gap:6px;padding:10px 18px 0;border-bottom:1px solid #f0f2f6;background:#fff;overflow-x:auto;scrollbar-width:none}
+.pc-single-tabs::-webkit-scrollbar{display:none}
+.pc-single-tab{border:0;background:transparent;padding:7px 14px 11px;font-size:13px;color:#6c7380;white-space:nowrap;position:relative;flex-shrink:0}
+.pc-single-tab:hover{color:#2c3340}
+.pc-single-tab.selected{color:#ff2d55;font-weight:700}
+.pc-single-tab.selected:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#ff2d55}
+.pc-one-tabs-wrap{padding:12px 16px;border-bottom:1px solid #f0f2f6;background:#fff}
+.pc-one-icon-strip{display:flex;align-items:stretch;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.pc-one-icon-tab{flex:1 0 74px;max-width:106px;min-width:72px;padding:7px 5px 6px;border:1.5px solid #f0f2f7;border-radius:10px;background:#fafbfd;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;transition:all .15s;background-size:cover;background-position:center}
+.pc-one-icon-tab:hover{border-color:#ffb6c5;background-color:#fff8fa}
+.pc-one-icon-tab.selected{border-color:#ff4c70;background-color:#fff0f4;box-shadow:0 3px 10px #ff4c701c}
+.pc-one-icon-box{width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid #f2e8ee;background-size:cover;background-position:center;flex-shrink:0}
+.pc-one-icon-tab.selected .pc-one-icon-box{border-color:#ff8ea6}
+.pc-one-icon-box img{width:34px;height:34px;object-fit:contain;border-radius:7px}
+.pc-one-icon-name{font-size:11px;line-height:1.25;color:#555d6b;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-one-icon-tab.selected .pc-one-icon-name{color:#e82b54;font-weight:700}
+.pc-one-text-strip{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.pc-one-text-strip::-webkit-scrollbar{display:none}
+.pc-one-text-tab{border:1px solid #ebeef4;background:#f7f8fb;color:#555e6d;border-radius:8px;padding:7px 14px;font-size:12px;white-space:nowrap;flex-shrink:0;background-size:cover;background-position:center}
+.pc-one-text-tab:hover{border-color:#ffb8c7;color:#e82b54}
+.pc-one-text-tab.selected{border-color:#ff5477;background-color:#fff0f4;color:#d92850;font-weight:700}
+.pc-two-tabs{border-bottom:1px solid #f0f2f6}
+.pc-primary-bar{background:linear-gradient(95deg,#ffe9e2 0%,#fff3ea 60%,#ffece8 100%);padding:11px 16px;display:flex;align-items:center;gap:10px;overflow-x:auto;scrollbar-width:none}
+.pc-primary-bar::-webkit-scrollbar{display:none}
+.pc-primary-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 8px;border-radius:22px;border:1px solid #ffe7db;background:#ffffffeb;color:#7a6050;font-size:12px;font-weight:500;white-space:nowrap;flex-shrink:0;background-size:cover;background-position:center}
+.pc-primary-pill:hover{border-color:#f0b87a}
+.pc-primary-pill.selected{background-color:#fce4a7;border-color:#e5b962;color:#623d18;font-weight:700;box-shadow:0 3px 8px #b88d4b1f}
+.pc-primary-pill img{width:22px;height:22px;border-radius:50%;object-fit:contain}
+.pc-primary-pill .placeholder-icon{width:22px;height:22px;color:#b8a799}
+.pc-secondary-bar{background:#fff;padding:0 18px;display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none}
+.pc-secondary-bar::-webkit-scrollbar{display:none}
+.pc-secondary-tab{border:0;background:none;padding:11px 2px 10px;font-size:13px;color:#6d7482;white-space:nowrap;position:relative;flex-shrink:0}
+.pc-secondary-tab:hover{color:#2c3340}
+.pc-secondary-tab.selected{color:#ff2d55;font-weight:700}
+.pc-secondary-tab.selected:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#ff2d55}
+.pc-filter-panel{padding:14px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.pc-filter-line{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;font-size:12px}
+.pc-filter-label{color:#2f3542;font-weight:600;white-space:nowrap}
+.pc-filter-values{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.pc-fake-select{height:30px;min-width:128px;padding:0 10px;border:1px solid #e1e5ed;border-radius:6px;background:#fff;color:#8e97a6;font-size:11px;display:inline-flex;align-items:center;justify-content:space-between;gap:12px}
+.pc-fake-select.active-val{color:#2e3645}
+.pc-fake-search{height:30px;min-width:168px;max-width:220px;padding:0 10px;border:1px solid #e1e5ed;border-radius:6px;background:#fff;color:#9aa3b2;font-size:11px;display:inline-flex;align-items:center;justify-content:space-between;gap:8px}
+.pc-fake-search.right{margin-left:auto}
+.pc-hot-chip{padding:4px 10px;border-radius:5px;background:#f4f6f9;color:#555e6d;font-size:11px;white-space:nowrap}
+.pc-plain-opt{color:#495262;font-size:12px;padding:2px 6px;white-space:nowrap}
+.pc-price-input{width:54px;height:26px;border:1px solid #e1e5ed;border-radius:5px;background:#fff;color:#a0a8b6;font-size:11px;display:inline-grid;place-items:center}
+.pc-query-btn{height:26px;padding:0 12px;border-radius:5px;background:#ffacc0;color:#fff;font-size:11px;font-weight:600;display:inline-grid;place-items:center}
+.pc-adv-item{color:#4b5362;font-size:12px;padding:2px 4px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.pc-sort-bar{margin-top:12px;background:#fff;border:1px solid #eef0f5;border-radius:10px;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pc-sort-left{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;color:#525b6b}
+.pc-sort-active{color:#ff2d55;font-weight:700}
+.pc-sort-divider{width:1px;height:12px;background:#e4e8f0}
+.pc-sort-check{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#666f7f}
+.pc-sort-check i{width:12px;height:12px;border:1px solid #d5dce7;border-radius:3px;display:inline-block}
+.pc-template-btn{height:28px;padding:0 10px;border-radius:6px;background:#f5f7fa;border:1px solid #ebeef4;color:#626b7c;font-size:11px;display:inline-flex;align-items:center;gap:4px}
+.pc-cond-bar{margin-top:10px;padding:0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#6e7685}
+.pc-cond-tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pc-cond-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:4px;background:#eef4ff;border:1px solid #cfe0ff;color:#4a73c9;font-size:11px}
+.pc-goods-list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.pc-goods-card{background:#fff;border:1px solid #eef0f5;border-radius:10px;padding:13px 16px;display:grid;grid-template-columns:100px minmax(0,1fr) 144px;gap:15px;align-items:center;transition:border-color .15s,box-shadow .15s}
+.pc-goods-card:hover{border-color:#ffd0dc;box-shadow:0 4px 14px #ff2d550d}
+.pc-goods-thumb{width:100px;height:100px;border-radius:8px;overflow:hidden;position:relative;background:#d8c9ee;flex-shrink:0}
+.pc-goods-thumb>img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-goods-mid{min-width:0}
+.pc-goods-title{margin:0 0 6px;font-size:13px;font-weight:650;color:#283142;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-goods-meta{display:flex;align-items:center;gap:12px;font-size:11px;color:#8e96a5;margin-bottom:7px;flex-wrap:wrap}
+.pc-goods-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.pc-goods-tag{font-size:10px;padding:2px 7px;border-radius:4px;background:#f5f4fa;color:#7d7196}
+.pc-goods-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:9px;border-left:1px solid #f2f4f8;padding-left:14px}
+.pc-rent-btn{height:32px;padding:0 18px;border:0;border-radius:16px;background:linear-gradient(90deg,#ff4a6e,#ff2853);color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.pc-hall-top{background:#fff;border:1px solid #eef0f5;border-radius:10px;padding:12px 16px 14px;margin-bottom:12px}
+.pc-channel-row{display:flex;align-items:center;gap:14px;margin-bottom:11px;font-size:12px;color:#555e6d}
+.pc-channel-pill{padding:3px 11px;border-radius:12px;font-weight:600}
+.pc-channel-pill.active{background:#ff2d55;color:#fff}
+.pc-game-strip{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px;border-bottom:1px solid #f2f4f8;margin-bottom:12px}
+.pc-game-strip::-webkit-scrollbar{display:none}
+.pc-game-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:8px;background:#f5f7fa;border:1.5px solid transparent;font-size:12px;color:#353d4d;font-weight:500;white-space:nowrap;flex-shrink:0}
+.pc-game-pill.active{background:#fff0f4;border-color:#ff8ea6;color:#2b232a;font-weight:700}
+.pc-game-badge{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700;flex-shrink:0}
+.pc-zone-entry-bar{margin-top:12px;padding:10px;border-radius:10px;background:#fff;border:1.5px solid #2b324018;box-shadow:0 2px 8px #1f2d4506}
+.pc-zone-entry-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:11px;color:#7a8599}
+.pc-zone-entry-head b{color:#2f3747;font-size:12px}
+.pc-zone-entries{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pc-zone-card{position:relative;height:60px;border:1.5px solid transparent;border-radius:10px;padding:0 10px 0 12px;display:flex;align-items:center;justify-content:space-between;text-align:left;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.pc-zone-card:hover{transform:translateY(-1px);box-shadow:0 6px 14px #1d2f4e18}
+.pc-zone-card.theme-0{background:linear-gradient(100deg,#ffe4cc,#fff3e4);color:#6a3216}
+.pc-zone-card.theme-1{background:linear-gradient(100deg,#e7e2ff,#f4f0ff);color:#422c8a}
+.pc-zone-card.theme-2{background:linear-gradient(100deg,#ffe3d6,#fff2eb);color:#7b2e1c}
+.pc-zone-card.theme-3{background:linear-gradient(100deg,#e0e5ff,#f2eaff);color:#2d347d}
+.pc-zone-card.theme-4{background:linear-gradient(100deg,#dcf5ff,#eefaff);color:#135472}
+.pc-zone-card.is-current{border-color:#ff4c70;box-shadow:0 3px 10px #ff4c7022}
+.pc-zone-card-copy{position:relative;z-index:1;min-width:0}
+.pc-zone-card-title{font-size:13px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:2px}
+.pc-zone-card-sub{font-size:10px;opacity:.78;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-zone-card-art{width:40px;height:40px;object-fit:contain;flex-shrink:0;margin-right:-2px;margin-top:10px;opacity:.94}
+.pc-zone-tag{position:absolute;top:0;right:0;font-size:9px;padding:1px 6px;border-bottom-left-radius:7px;background:#ff3b63;color:#fff;font-weight:600;z-index:2}
+@media(min-width:1600px){.workspace{grid-template-columns:minmax(810px,1.5fr) minmax(460px,1fr);gap:36px}.workspace.pc-mode{grid-template-columns:minmax(540px,0.75fr) minmax(940px,1.5fr);gap:28px}.workspace.pc-expanded{grid-template-columns:1fr}.form-content{padding:25px 30px}.workspace.pc-mode .form-content{padding:18px 18px 22px}.form-row{grid-template-columns:105px minmax(0,1fr)}.workspace.pc-mode .form-row{grid-template-columns:76px minmax(0,1fr)}.checkbox-group.devices{grid-template-columns:repeat(5,minmax(0,1fr))}.workspace.pc-mode .checkbox-group.devices{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}.tab-form{padding:19px 19px 17px}.workspace.pc-mode .tab-form{padding:14px 12px}.rule-grid{gap:16px}.workspace.pc-mode .rule-grid{gap:8px}.tab-section{padding:15px}.workspace.pc-mode .tab-section{padding:11px}.type-options .hint-inline{max-width:none}}
+@media(max-width:1380px){.toolbar{padding:0 23px;gap:12px}.brand h1{font-size:17px}.examples{gap:6px}.btn.sample{padding:0 9px}.workspace{padding:20px 22px 26px;gap:22px;grid-template-columns:minmax(710px,1.7fr) minmax(395px,1fr)}.workspace.pc-mode{grid-template-columns:minmax(430px,0.72fr) minmax(700px,1.48fr);gap:18px}.workspace.pc-expanded{grid-template-columns:1fr}.editor{top:98px;height:calc(100vh - 118px)}.form-content{padding:21px 21px 25px}.workspace.pc-mode .form-content{padding:16px 14px 20px}.form-row{gap:10px;grid-template-columns:88px minmax(0,1fr)}.workspace.pc-mode .form-row{grid-template-columns:72px minmax(0,1fr)}.tab-section{padding:11px}.tab-form{padding:16px 11px}.tab-small-row{grid-template-columns:72px minmax(0,1fr)}.inline-field{grid-template-columns:73px minmax(0,1fr)}.tab-small-row .radio-group{gap:12px}.child-container{margin:0 10px 10px;padding:0 8px 8px}.child-container .tab-form{padding:13px 9px}.tab-strip{padding:0 9px;gap:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -53,7 +209,7 @@ svg{display:block;flex-shrink:0}button svg{pointer-events:none}[hidden]{display:
     <button type="button" class="btn ghost" data-action="example" data-example="empty"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6a7 7 0 1 1-1 7M4 2v5h5"/></svg>清空为默认态</button>
   </nav>
 </header>
-<main class="workspace">
+<main class="workspace" id="workspace">
   <section class="editor" aria-labelledby="editorTitle">
     <header class="editor-head">
       <div><h2 id="editorTitle">编辑专区落地页配置</h2><p>修改配置后，右侧专区页将实时更新</p></div>
@@ -66,13 +222,33 @@ svg{display:block;flex-shrink:0}button svg{pointer-events:none}[hidden]{display:
     </footer>
   </section>
   <aside class="preview-column" aria-labelledby="previewTitle">
-    <div class="preview-head"><div><h2 id="previewTitle">移动端实时预览</h2><p>375 × 780 · 点击预览中的 tab 可同步编辑</p></div></div>
+    <div class="preview-head">
+      <div><h2 id="previewTitle">移动端实时预览</h2><p id="previewSubtitle">375 × 780 · 点击预览中的 tab 可同步编辑</p></div>
+      <div class="preview-controls">
+        <div class="device-switch" role="tablist" aria-label="预览终端切换">
+          <button type="button" role="tab" class="device-btn active" data-action="switch-device" data-device="mobile" aria-selected="true">移动端</button>
+          <button type="button" role="tab" class="device-btn" data-action="switch-device" data-device="pc" aria-selected="false">PC端</button>
+        </div>
+        <button type="button" class="btn-mini" id="pcExpandBtn" data-action="toggle-pc-expand" hidden>宽屏预览</button>
+      </div>
+    </div>
     <div class="phone">
       <div class="phone-screen">
         <div class="phone-top" id="phoneTop"></div>
         <div class="phone-scroll" id="phoneScroll" aria-label="手机专区页"></div>
         <div class="phone-home-area"></div><div class="phone-home"></div>
       </div>
+    </div>
+    <div class="pc-browser" id="pcBrowser" aria-label="PC端实时预览">
+      <div class="pc-chrome">
+        <span class="pc-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="pc-url" id="pcUrl">https://www.zuhaowan.com/zuhao/zone</div>
+        <div class="pc-view-switch" role="tablist" aria-label="PC页面切换">
+          <button type="button" role="tab" class="pc-view-btn" data-action="switch-pc-view" data-pc-view="hall" aria-selected="false">租号大厅（入口）</button>
+          <button type="button" role="tab" class="pc-view-btn active" data-action="switch-pc-view" data-pc-view="detail" aria-selected="true">专区详情页</button>
+        </div>
+      </div>
+      <div class="pc-scroll" id="pcScroll" aria-label="PC端专区页面"></div>
     </div>
     <div class="preview-context" id="previewContext"></div>
   </aside>
@@ -259,7 +435,7 @@ const DEVICES=['全部','安卓-普通版','安卓-极速版','安卓-应用市�
     POOLS[0].shelves.push(item);
   }
 });
-let sequence=0, state, baseline, activeExample='one', validationAttempted=false, lastConfirmed=false, errors=[], toastTimer, stateEpoch=0, poolNoticeTimers=new Map(), poolNotices={};
+let sequence=0, state, baseline, activeExample='one', validationAttempted=false, lastConfirmed=false, errors=[], toastTimer, stateEpoch=0, poolNoticeTimers=new Map(), poolNotices={}, previewDevice='mobile', pcView='detail', pcExpanded=false;
 function modeKey(type=state.type,depth=state.depth){return type==='single'?'single':depth===2?'two':'one';}
 function modeSeed(key){
   const base={pageName:'',poolId:'',headers:{pc:'',client:'',mobile:'',gradient:''},audience:'',devices:[]};
@@ -601,6 +777,170 @@ function shelfCard(shelf,priceType){
     '<div class="goods-tags">'+shelf.tags.map(tag=>'<span class="goods-tag">'+esc(tag)+'</span>').join('')+'</div><div class="goods-rating">好评率 <b>'+shelf.rating+'%</b></div></div></div>'+
     '<div class="goods-bottom"><div class="rent-tags"><span class="rent-tag">'+rentText+'</span>'+(shelf.deposit?'<span class="rent-tag deposit">免押金</span>':'')+'</div><div class="goods-price"><span class="currency">¥</span><strong>'+price.toFixed(1)+'</strong><span class="unit">'+priceInfo.unit+'</span></div></div></article>';
 }
+const PC_ADV_FILTERS={
+  ww:['段位','热门套装','英雄数量','武器皮肤数量','封禁状态','武器皮肤'],
+  hp:['段位','热门套装','特效枪','载具皮肤','枪械皮肤'],
+  wz:['段位','热门英雄','皮肤数量','贵族等级','荣耀典藏'],
+  cf:['段位','英雄级武器','王者武器','角色数量'],
+  lol:['段位','英雄数量','皮肤数量','限定皮肤']
+};
+const PC_HALL_GAMES=[
+  {id:'ww',name:'无畏契约',color:'#e84b6a',short:'无'},
+  {id:'lol',name:'英雄联盟',color:'#c99a3f',short:'盟'},
+  {id:'cf',name:'穿越火线',color:'#4f6d8a',short:'火'},
+  {id:'hp',name:'和平精英',color:'#d68934',short:'和'},
+  {id:'wz',name:'王者荣耀',color:'#566be2',short:'王'},
+  {id:'sjz',name:'三角洲行动端游',color:'#3d7068',short:'三'},
+  {id:'csgo',name:'CSGO',color:'#2e3440',short:'CS'}
+];
+function modeLabelText(){
+  if(state.type==='single')return '单tab专区';
+  return state.depth===2?'多tab两层':'多tab一层';
+}
+function pcHeroMarkup(){
+  if(state.type==='multi'&&state.depth===2)return '';
+  const top=state.type==='multi'&&state.depth===1?activeTop():null;
+  const pcHeader=top?(top.headers&&top.headers.pc):state.headers.pc;
+  if(pcHeader)return '<img class="pc-hero-upload" src="'+esc(pcHeader)+'" alt="PC官网头图">';
+  const isCar=selectedPoolId()==='1120',isOne=state.type==='multi'&&state.depth===1;
+  const artGame=(top?effective(top).game:contextFor().game)||'hp';
+  const art=isCar?carImage():equipmentImage(artGame,top?Math.max(0,Number(top.equipment)||0):0);
+  const badge=isOne&&top?'当前tab：'+tabName(top):'精选好号低至1元起';
+  const hint=isOne?'PC端每tab独立头图 · 切换下方tab联动更新':'PC官网头图 · 上传后实时替换';
+  return '<div class="pc-hero-banner'+(isOne?' one-theme':'')+'">'+
+    '<img class="pc-hero-art" src="'+esc(art)+'" alt="" aria-hidden="true">'+
+    '<div class="pc-hero-title-group"><h2 class="pc-hero-title">'+esc(state.pageName||'游戏专区')+'</h2><span class="pc-hero-badge">'+esc(badge)+'</span></div>'+
+    '<span class="pc-hero-hint">'+esc(hint)+'</span></div>';
+}
+function pcTabsMarkup(){
+  if(state.type==='single'){
+    const rows=sortedSupportGames().filter(row=>row.game&&row.price);
+    if(rows.length<=1)return '';
+    const selected=state.singleSelectedGame||rows[0].game;
+    return '<div class="pc-single-tabs" role="tablist" aria-label="PC前端游戏切换" data-scroll-key="pc-single-game">'+rows.map(row=>
+      '<button type="button" role="tab" aria-selected="'+(row.game===selected)+'" class="pc-single-tab'+(row.game===selected?' selected':'')+'" data-action="select-single-game" data-game-id="'+esc(row.game)+'">'+esc(gameById(row.game).name)+'</button>').join('')+'</div>';
+  }
+  const top=activeTop();
+  if(state.depth===2){
+    const child=activeChild(top);
+    return '<div class="pc-two-tabs"><div class="pc-primary-bar" role="tablist" aria-label="PC前端一级tab" data-scroll-key="pc-top">'+
+      sorted(state.tabs).map(t=>'<button type="button" role="tab" aria-selected="'+(t.id===top.id)+'" class="pc-primary-pill'+(t.id===top.id?' selected':'')+'" data-action="select-tab" data-tab-id="'+t.id+'"'+backgroundStyle(t,t.id===top.id)+'>'+
+        (tabIcon(t)?'<img src="'+esc(tabIcon(t))+'" alt="">':'<span class="placeholder-icon">'+icon('grid',14)+'</span>')+'<span>'+esc(tabName(t))+'</span></button>').join('')+
+      '</div><div class="pc-secondary-bar" role="tablist" aria-label="PC前端二级tab" data-scroll-key="pc-child-'+top.id+'">'+
+      sorted(top.children).map(t=>'<button type="button" role="tab" aria-selected="'+(t.id===child.id)+'" class="pc-secondary-tab'+(t.id===child.id?' selected':'')+'" data-action="select-tab" data-tab-id="'+t.id+'">'+esc(tabName(t))+'</button>').join('')+'</div></div>';
+  }
+  const hasIcons=state.tabs.some(t=>t.iconMode!=='none');
+  if(hasIcons){
+    return '<div class="pc-one-tabs-wrap"><div class="pc-one-icon-strip" role="tablist" aria-label="PC前端专区tab" data-scroll-key="pc-top">'+sorted(state.tabs).map(t=>{
+      const selected=t.id===top.id,src=tabIcon(t);
+      return '<button type="button" role="tab" aria-selected="'+selected+'" class="pc-one-icon-tab'+(selected?' selected':'')+'" data-action="select-tab" data-tab-id="'+t.id+'" title="'+esc(tabName(t))+'"'+backgroundStyle(t,selected)+'>'+
+        '<span class="pc-one-icon-box">'+(src?'<img src="'+esc(src)+'" alt="">':'<span class="placeholder-icon">'+icon('grid',18)+'</span>')+'</span>'+
+        '<span class="pc-one-icon-name">'+esc(tabName(t))+'</span></button>';
+    }).join('')+'</div></div>';
+  }
+  return '<div class="pc-one-tabs-wrap"><div class="pc-one-text-strip" role="tablist" aria-label="PC前端专区tab" data-scroll-key="pc-top">'+sorted(state.tabs).map(t=>
+    '<button type="button" role="tab" aria-selected="'+(t.id===top.id)+'" class="pc-one-text-tab'+(t.id===top.id?' selected':'')+'" data-action="select-tab" data-tab-id="'+t.id+'"'+backgroundStyle(t,t.id===top.id)+'>'+esc(tabName(t))+'</button>').join('')+'</div></div>';
+}
+function pcFilterRowsMarkup(game,isHall=false){
+  const tags=game?[...new Set(game.tags.concat(['可排位','免押金','极速上号','高胜率']))]:['可排位','21冠军','逆命中队','圣契命澜','黄金','白银','青铜'];
+  const adv=(game&&PC_ADV_FILTERS[game.id])||['段位','热门套装','武器皮肤'];
+  return '<div class="pc-filter-panel">'+
+    '<div class="pc-filter-line"><span class="pc-filter-label">游戏区服</span><div class="pc-filter-values">'+
+      (isHall?'<span class="pc-fake-select active-val"><span>'+esc(game?game.name:'无畏契约')+'</span><span>▾</span></span>':'')+
+      '<span class="pc-fake-select"><span>请选择大区</span><span>▾</span></span>'+
+      '<span class="pc-fake-select"><span>请选择服务器</span><span>▾</span></span>'+
+      '<span class="pc-fake-search'+(isHall?' right':'')+'"><span>'+(isHall?'请输入游戏关键词查找':'请输入')+'</span>'+icon('search',13)+'</span>'+
+    '</div></div>'+
+    '<div class="pc-filter-line"><span class="pc-filter-label">热门搜索</span><div class="pc-filter-values">'+tags.map(t=>'<span class="pc-hot-chip">'+esc(t)+'</span>').join('')+'</div></div>'+
+    '<div class="pc-filter-line"><span class="pc-filter-label">起租时长</span><div class="pc-filter-values"><span class="pc-plain-opt">1小时起</span><span class="pc-plain-opt">2小时起</span><span class="pc-plain-opt">3小时起</span></div></div>'+
+    '<div class="pc-filter-line"><span class="pc-filter-label">价格筛选</span><div class="pc-filter-values"><span class="pc-plain-opt">0 ~ 2元</span><span class="pc-plain-opt">2 ~ 3元</span><span class="pc-plain-opt">3 ~ 5元</span><span class="pc-plain-opt">5 ~ 10元</span><span class="pc-price-input">最低价</span><span style="color:#b2bac6">-</span><span class="pc-price-input">最高价</span><span class="pc-query-btn">查询</span></div></div>'+
+    '<div class="pc-filter-line"><span class="pc-filter-label">高级筛选</span><div class="pc-filter-values">'+adv.map(item=>'<span class="pc-adv-item">'+esc(item)+' <span style="font-size:10px;color:#99a3b3">▾</span></span>').join('')+'</div></div>'+
+  '</div>';
+}
+function pcShelfCard(shelf,priceType){
+  const price=shelf.prices[priceType],priceInfo=priceById(priceType);
+  const rentText=priceType==='day'?'包天畅玩':priceType==='night'?'整夜畅玩':priceType==='ten'?'10小时套餐':priceType==='week'?'周租套餐':priceType==='morning'?'包早套餐':priceType==='afternoon'?'包午套餐':'1小时起租';
+  return '<article class="pc-goods-card" data-shelf-id="'+shelf.id+'">'+
+    '<div class="pc-goods-thumb"><img src="'+esc(shelfThumbnail(shelf))+'" alt="'+esc(gameById(shelf.game).name+'货架图')+'"><span class="thumb-badge">精选好号</span><span class="picture-label">图 '+shelf.pictureNumber+'</span></div>'+
+    '<div class="pc-goods-mid"><h3 class="pc-goods-title">'+esc(shelf.title)+'</h3>'+
+      '<div class="pc-goods-meta"><span>'+esc(gameById(shelf.game).name)+' · 官方区服</span><span>好评率 <b style="color:#4d5668">'+shelf.rating+'%</b></span><span class="heat">'+icon('fire',11)+shelf.heat+'</span></div>'+
+      '<div class="pc-goods-tags">'+shelf.tags.map(tag=>'<span class="pc-goods-tag">'+esc(tag)+'</span>').join('')+'</div>'+
+      '<div class="rent-tags"><span class="rent-tag">'+rentText+'</span>'+(shelf.deposit?'<span class="rent-tag deposit">免押金</span>':'')+'</div>'+
+    '</div>'+
+    '<div class="pc-goods-right"><div class="goods-price"><span class="currency">¥</span><strong>'+price.toFixed(1)+'</strong><span class="unit">'+priceInfo.unit+'</span></div><button type="button" class="pc-rent-btn" disabled>立即租用</button></div>'+
+  '</article>';
+}
+function pcHallMarkup(context,game,shelves){
+  const currentTitle=state.pageName.trim()||'当前配置专区';
+  const currentMode=modeKey();
+  const isCustomName=(currentMode==='single'&&currentTitle!=='顶级豪车载具')||(currentMode==='one'&&currentTitle!=='满级特效枪')||(currentMode==='two'&&currentTitle!=='套餐专区')||activeExample==='empty';
+  const entries=[
+    isCustomName
+      ? {title:currentTitle,sub:modeLabelText(),target:'current',current:true,art:equipmentImage(context.game||'hp',0)}
+      : {title:'冠军套装',sub:'酷炫套装低至1元起',target:'current',current:false,art:equipmentImage('ww',0)},
+    {title:'顶级豪车载具',sub:'单tab专区 · 多游戏',target:'single',current:!isCustomName&&currentMode==='single',art:carImage()},
+    {title:'满级特效枪',sub:'多tab一层 · 独立头图',target:'one',current:!isCustomName&&currentMode==='one',art:equipmentImage('hp',0)},
+    {title:'套餐专区',sub:'多tab两层 · 无头图',target:'two',current:!isCustomName&&currentMode==='two',art:equipmentImage('wz',0)},
+    {title:'租送专区',sub:'热门好号限时租送',target:'current',current:false,art:equipmentImage('cf',0)}
+  ];
+  const activeGameId=(game&&game.id)||'ww';
+  const previewShelves=shelves.slice(0,3);
+  return '<div class="pc-page"><div class="pc-hall-top">'+
+    '<div class="pc-channel-row"><span class="pc-channel-pill active">推荐</span><span>端游</span><span>STEAM</span><span>手游</span><span>页游</span></div>'+
+    '<div class="pc-game-strip">'+PC_HALL_GAMES.map(g=>'<span class="pc-game-pill'+(g.id===activeGameId?' active':'')+'"><span class="pc-game-badge" style="background:'+g.color+'">'+g.short+'</span>'+esc(g.name)+'</span>').join('')+'<span class="pc-game-pill">全部游戏 <span style="color:#9aa3b2;font-size:11px">1K+ ›</span></span></div>'+
+    pcFilterRowsMarkup(game,true)+
+    '<div class="pc-zone-entry-bar"><div class="pc-zone-entry-head"><b>PC端专区入口（点击进入对应专区详情页）</b><span>单tab / 多tab 入口位置同现网</span></div>'+
+    '<div class="pc-zone-entries">'+entries.map((entry,idx)=>
+      '<button type="button" class="pc-zone-card theme-'+idx+(entry.current?' is-current':'')+'" data-action="enter-pc-zone" data-zone-target="'+entry.target+'">'+
+        (entry.current?'<span class="pc-zone-tag">当前配置</span>':'')+
+        '<div class="pc-zone-card-copy"><div class="pc-zone-card-title">'+esc(entry.title)+' <span>›</span></div><div class="pc-zone-card-sub">'+esc(entry.sub)+'</div></div>'+
+        '<img class="pc-zone-card-art" src="'+esc(entry.art)+'" alt="" aria-hidden="true">'+
+      '</button>').join('')+'</div></div>'+
+  '</div>'+
+  '<div class="pc-sort-bar"><div class="pc-sort-left"><span class="pc-sort-active">综合排序</span><span>价格排序 ▾</span><span class="pc-sort-divider"></span>'+
+    ['可解冻','有租送','免押金','短租折扣','免费玩','可预约'].map(label=>'<span class="pc-sort-check"><i></i>'+label+'</span>').join('')+
+  '</div><span class="pc-template-btn">'+icon('filter',12)+'筛选模版</span></div>'+
+  (previewShelves.length?'<div class="pc-goods-list">'+previewShelves.map(s=>pcShelfCard(s,context.price)).join('')+'</div>':'')+
+  '</div>';
+}
+function pcDetailMarkup(context,pool,game,price,shelves,empty){
+  const hasHero=!(state.type==='multi'&&state.depth===2);
+  const top=state.type==='multi'?activeTop():null;
+  const child=state.type==='multi'&&state.depth===2?activeChild(top):null;
+  const condTags=[];
+  if(game)condTags.push(game.name);
+  if(price)condTags.push(price.name+'价格');
+  if(top)condTags.push(tabName(top));
+  if(child)condTags.push(tabName(child));
+  return '<div class="pc-page pc-detail-page">'+
+    '<div class="pc-crumb"><button type="button" class="pc-back-btn" data-action="switch-pc-view" data-pc-view="hall">'+icon('arrow',13)+'返回租号大厅</button><span class="pc-crumb-path">租号大厅 / 游戏专区 / <b>'+esc(state.pageName||'专区名称')+'</b>（'+modeLabelText()+'）</span></div>'+
+    pcHeroMarkup()+
+    '<div class="pc-detail-body '+(hasHero?'overlap':'no-hero')+'">'+
+      '<div class="pc-card">'+pcTabsMarkup()+pcFilterRowsMarkup(game,false)+'</div>'+
+      '<div class="pc-sort-bar"><div class="pc-sort-left"><span class="pc-sort-active">综合排序</span><span>价格排序 ▾</span></div><span style="font-size:11px;color:#98a1b0">共命中 '+shelves.length+' 个好号</span></div>'+
+      '<div class="pc-cond-bar"><div class="pc-cond-tags"><span>筛选条件：</span>'+(condTags.length?condTags.map(t=>'<span class="pc-cond-pill">'+esc(t)+' <span>×</span></span>').join(''):'<span style="color:#a4adbc">暂未确定筛选条件</span>')+'</div><span style="color:#969fae">清空筛选</span></div>'+
+      '<div class="pc-goods-list">'+(shelves.length?shelves.map(s=>pcShelfCard(s,context.price)).join('')+'<div class="goods-end">已经到底啦，去玩一局吧</div>':empty)+'</div>'+
+    '</div>'+
+  '</div>';
+}
+function syncPreviewChrome(){
+  const isPc=previewDevice==='pc';
+  $('workspace').classList.toggle('pc-mode',isPc);
+  $('workspace').classList.toggle('pc-expanded',isPc&&pcExpanded);
+  $('previewTitle').textContent=isPc?'PC端实时预览':'移动端实时预览';
+  $('previewSubtitle').textContent=isPc?(pcView==='hall'?'租号大厅专区入口 · 点击入口卡片进入专区详情':'PC专区详情页 · Tab 位于筛选项上方，与左侧实时联动'):'375 × 780 · 点击预览中的 tab 可同步编辑';
+  $('pcExpandBtn').hidden=!isPc;
+  $('pcExpandBtn').textContent=pcExpanded?'显示后台配置':'宽屏预览';
+  $('pcUrl').textContent=pcView==='hall'?'https://www.zuhaowan.com/zuhao/list':'https://www.zuhaowan.com/zuhao/zone/'+(selectedPoolId()||'preview');
+  document.querySelectorAll('[data-action="switch-device"]').forEach(btn=>{
+    const on=btn.dataset.device===previewDevice;
+    btn.classList.toggle('active',on);btn.setAttribute('aria-selected',String(on));
+  });
+  document.querySelectorAll('[data-action="switch-pc-view"]').forEach(btn=>{
+    const on=btn.dataset.pcView===pcView;
+    btn.classList.toggle('active',on);btn.setAttribute('aria-selected',String(on));
+  });
+}
 function renderPreview(resetScroll=false){
   const context=contextFor(),pool=selectedPool(),game=gameById(context.game),price=priceById(context.price);
   const shelves=matchingShelves(context),two=state.type==='multi'&&state.depth===2;
@@ -614,12 +954,22 @@ function renderPreview(resetScroll=false){
   $('phoneScroll').innerHTML=heroMarkup()+mobileTabs()+filters+'<div class="goods-area">'+(shelves.length?shelves.map(s=>shelfCard(s,context.price)).join('')+'<div class="goods-end">已经到底啦，去玩一局吧</div>':empty)+'</div>';
   $('phoneScroll').scrollTop=resetScroll?0:scroll;
   restoreScroll($('phoneScroll'),offsets);ensureSelectedVisible($('phoneScroll'));
+  syncPreviewChrome();
+  const pcScrollEl=$('pcScroll');
+  if(pcScrollEl){
+    const pcTop=pcScrollEl.scrollTop,pcOffsets=captureScroll(pcScrollEl);
+    pcScrollEl.innerHTML=pcView==='hall'?pcHallMarkup(context,game,shelves):pcDetailMarkup(context,pool,game,price,shelves,empty);
+    pcScrollEl.scrollTop=resetScroll?0:pcTop;
+    restoreScroll(pcScrollEl,pcOffsets);ensureSelectedVisible(pcScrollEl);
+  }
   const ruleNames=context.rules.map(id=>{const rule=pool&&pool.rules.find(r=>r.id===id);return rule?rule.name:id;});
   const poolLabel=pool?pool.name+'（号池:'+pool.id+'）':'号池未选择';
+  const pcHeaderNote=previewDevice==='pc'?(two?'PC端头图：两层tab下不生效':state.type==='multi'&&state.depth===1?'PC端头图：读取当前tab「'+tabName(activeTop())+'」独立PC官网头图':'PC端头图：读取专区统一PC官网头图'):'';
   $('previewContext').innerHTML='<div class="context-title"><strong>当前展示条件</strong><span>'+(pool?'号池 '+pool.id+' · 命中 '+shelves.length+' / '+pool.shelves.length+' 条':'尚未选择号池')+'</span></div>'+
     '<div class="context-chips"><span class="context-chip">'+esc(game?game.name:'游戏未确定')+'</span><span class="context-chip">'+esc(price?price.name+'价格':'价格类型未确定')+'</span><span class="context-chip">'+esc(poolLabel)+'</span></div>'+
     (ruleNames.length?'<div class="context-rules">'+(two?'二级tab号池规则：':'号池规则：')+esc(ruleNames.join(' ∩ '))+'</div>':'')+
-    (two?'<div class="context-rules">一级tab号池：'+esc(poolLabel)+'</div>':'');
+    (two?'<div class="context-rules">一级tab号池：'+esc(poolLabel)+'</div>':'')+
+    (pcHeaderNote?'<div class="context-rules">'+esc(pcHeaderNote)+'</div>':'');
 }
 function captureScroll(root){
   const values={};root.querySelectorAll('[data-scroll-key]').forEach(el=>{values[el.dataset.scrollKey]=el.scrollLeft;});return values;
@@ -1018,11 +1368,20 @@ document.addEventListener('click',event=>{
   if(openSearchSelect&&!event.target.closest('[data-search-select]'))closeSearchSelect();
   const button=event.target.closest('button[data-action]');if(!button||button.disabled)return;
   const action=button.dataset.action;
-  if(action==='example')loadExample(button.dataset.example);
+  if(action==='example'){if(previewDevice==='pc')pcView='detail';loadExample(button.dataset.example);}
+  else if(action==='switch-device'){previewDevice=button.dataset.device==='pc'?'pc':'mobile';if(previewDevice==='mobile')pcExpanded=false;renderPreview(false);}
+  else if(action==='switch-pc-view'){pcView=button.dataset.pcView==='hall'?'hall':'detail';renderPreview(true);}
+  else if(action==='toggle-pc-expand'){pcExpanded=!pcExpanded;syncPreviewChrome();}
+  else if(action==='enter-pc-zone'){
+    const target=button.dataset.zoneTarget;
+    pcView='detail';
+    if(target&&target!=='current'&&target!==modeKey())loadExample(target);
+    else renderPreview(true);
+  }
   else if(action==='select-single-game')selectSingleGame(button.dataset.gameId);
   else if(action==='add-support')addSupport(Number(button.dataset.supportIndex));
   else if(action==='remove-support')removeSupport(Number(button.dataset.supportIndex));
-  else if(action==='select-tab')selectTab(button.dataset.tabId,!!button.closest('#phoneScroll'));
+  else if(action==='select-tab')selectTab(button.dataset.tabId,!!(button.closest('#phoneScroll')||button.closest('#pcScroll')));
   else if(action==='add-tab')addTab(Number(button.dataset.level),button.dataset.parentId);
   else if(action==='delete-tab')deleteTab(button.dataset.tabId);
   else if(action==='open-copy')openCopy();
