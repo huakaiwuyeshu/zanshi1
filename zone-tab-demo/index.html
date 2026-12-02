@@ -703,7 +703,7 @@ function renderEditor(){
   const offsets=captureScroll($('formContent'));
   const two=state.type==='multi'&&state.depth===2,one=state.type==='multi'&&state.depth===1;
   $('formContent').innerHTML=
-    '<div class="form-row"><label class="row-label required" for="pageName">页面名称</label><div class="field-body"><input class="text-input" id="pageName" data-state="pageName" value="'+esc(state.pageName)+'" placeholder="请输入页面名称" autocomplete="off" data-error-for="pageName">'+errorSlot('pageName')+'</div></div>'+
+    '<div class="form-row"><label class="row-label" for="pageName">页面名称</label><div class="field-body"><input class="text-input" id="pageName" data-state="pageName" value="'+esc(state.pageName)+'" placeholder="请输入页面名称" autocomplete="off" data-error-for="pageName">'+errorSlot('pageName')+'</div></div>'+
     '<div class="form-row"><label class="row-label'+(two?'':' required')+'" for="poolId">业务活动</label><div class="field-body"><select id="poolId" class="select-input'+(!state.poolId?' placeholder':'')+'" data-state="poolId" data-error-for="poolId"'+(two?' disabled':'')+'>'+selectOptions(POOLS,state.poolId,'请选择业务活动')+'</select>'+(two?'<div class="disabled-hint">两层tab下由一级tab选择号池，业务活动不生效。</div>':'')+errorSlot('poolId')+'</div></div>'+
     '<div class="form-row"><span class="row-label required">专区类型</span><div class="field-body type-options"><div class="radio-group">'+radio('zone-type','single','单tab专区',state.type,'data-state="type"')+radio('zone-type','multi','多tab专区',state.type,'data-state="type"')+'</div><span class="hint-inline">单tab专区：不配tab，进入后直接展示货架；多tab专区：按tab分区展示。</span></div></div>'+
     (state.type==='multi'?'<div class="form-row"><span class="row-label required">tab层级</span><div class="field-body"><div class="radio-group">'+radio('tab-depth',1,'一层',state.depth,'data-state="depth"')+radio('tab-depth',2,'两层',state.depth,'data-state="depth"')+'</div></div></div>':'')+
@@ -1002,7 +1002,6 @@ function renderAll(resetScroll=false){
 function validateState(){
   const result=[];
   const add=(key,message,topId='',tabId='')=>result.push({key,message,topId,tabId});
-  if(!state.pageName.trim())add('pageName','请输入页面名称');
   if(!(state.type==='multi'&&state.depth===2)&&!state.poolId)add('poolId','请选择业务活动');
   if(state.type==='single'){
     const rows=Array.isArray(state.supportGames)?state.supportGames:[];
