@@ -631,7 +631,7 @@ function supportGamesFields(){
 }
 function globalOneFields(){
   const global=state.global||{};
-  return '<div class="rule-grid"><div class="rule-item"><label for="global-game" class="mini-label">游戏</label><select id="global-game" class="select-input'+(!global.game?' placeholder':'')+'" data-global="game" data-error-for="global.game">'+selectOptions(GAMES,global.game,'不限')+'</select></div>'+    '<div class="rule-item"><label for="global-price" class="mini-label">价格类型</label><select id="global-price" class="select-input'+(!global.price?' placeholder':'')+'" data-global="price" data-error-for="global.price">'+selectOptions(PRICES.map(p=>({id:p.id,name:p.name+'价格'})),global.price,'不限')+'</select></div>'+    '<div class="rule-item"><label for="global-pool" class="mini-label required">号池</label>'+searchableSelect({id:'global-pool',scope:'global',key:'poolId',options:POOLS,value:global.poolId,placeholder:'请选择号池',errorKey:'global.poolId'})+errorSlot('global.poolId')+'</div></div>';
+  return '<div class="rule-grid"><div class="rule-item"><label for="global-game" class="mini-label">游戏</label><select id="global-game" class="select-input'+(!global.game?' placeholder':'')+'" data-global="game" data-error-for="global.game">'+selectOptions(GAMES,global.game,'不限')+'</select></div>'+    '<div class="rule-item"><label for="global-price" class="mini-label">价格类型</label><select id="global-price" class="select-input'+(!global.price?' placeholder':'')+'" data-global="price" data-error-for="global.price">'+selectOptions(PRICES.map(p=>({id:p.id,name:p.name+'价格'})),global.price,'不限')+'</select></div>'+    '<div class="rule-item"><label for="global-pool" class="mini-label required">业务活动</label>'+searchableSelect({id:'global-pool',scope:'global',key:'poolId',options:POOLS,value:global.poolId,placeholder:'请选择业务活动',errorKey:'global.poolId'})+errorSlot('global.poolId')+'</div></div>';
 }
 function ruleFields(scope,tab=null,parent=null){
   const global=scope==='global',single=global&&state.type==='single';
@@ -643,13 +643,13 @@ function ruleFields(scope,tab=null,parent=null){
   return '<div class="rule-grid'+(single?' single':'')+'">'+keys.map(key=>{
     const inheritance=!global&&key!=='rule'&&key!=='pool'?inherited(parent,key):null;
     const value=inheritance?inheritance.value:key==='pool'?obj.poolId:obj[key];
-    const label={game:'游戏',price:'价格类型',rule:'号池规则',pool:'号池'}[key];
+    const label={game:'游戏',price:'价格类型',rule:'号池规则',pool:'业务活动'}[key];
     const id=global?'global-'+key:'field-'+tab.id+'-'+key;
     const options=key==='game'?GAMES:key==='price'?PRICES.map(p=>({id:p.id,name:p.name+'价格'})):key==='pool'?POOLS:(rulesPool?rulesPool.rules:[]);
     const noPool=!global&&!twoTop&&key==='rule'&&state.type==='multi'&&state.depth===2&&!rulePool;
     const oneNoPool=!global&&key==='rule'&&state.type==='multi'&&state.depth===1&&!rulePool;
     const disabled=!!inheritance||noPool||oneNoPool;
-    const placeholder=noPool?'请先在一级tab选择号池':oneNoPool?'请先在全局展示选择号池':key==='rule'||key==='pool'||single?'请选择':'不限';
+    const placeholder=noPool?'请先在一级tab选择业务活动':oneNoPool?'请先在全局展示选择业务活动':key==='pool'?'请选择业务活动':key==='rule'||single?'请选择':'不限';
     const errorKey=single?'global.'+key:twoTop&&key==='pool'?tab.id+'.poolId':tab?tab.id+'.conditions':'';
     const field=key==='pool'||key==='rule'
       ? searchableSelect({id,scope:'tab',key:key==='pool'?'poolId':'rule',tabId:tab&&tab.id||'',options,value,placeholder,disabled,errorKey,notice:twoTop&&poolNotices[tab.id]||''})
@@ -704,10 +704,10 @@ function renderEditor(){
   const two=state.type==='multi'&&state.depth===2,one=state.type==='multi'&&state.depth===1;
   $('formContent').innerHTML=
     '<div class="form-row"><label class="row-label" for="pageName">页面名称</label><div class="field-body"><input class="text-input" id="pageName" data-state="pageName" value="'+esc(state.pageName)+'" placeholder="请输入页面名称" autocomplete="off" data-error-for="pageName">'+errorSlot('pageName')+'</div></div>'+
-    '<div class="form-row"><label class="row-label'+(two?'':' required')+'" for="poolId">业务活动</label><div class="field-body"><select id="poolId" class="select-input'+(!state.poolId?' placeholder':'')+'" data-state="poolId" data-error-for="poolId"'+(two?' disabled':'')+'>'+selectOptions(POOLS,state.poolId,'请选择业务活动')+'</select>'+(two?'<div class="disabled-hint">两层tab下由一级tab选择号池，业务活动不生效。</div>':'')+errorSlot('poolId')+'</div></div>'+
+    (state.type==='single'?'<div class="form-row"><label class="row-label required" for="poolId">业务活动</label><div class="field-body"><select id="poolId" class="select-input'+(!state.poolId?' placeholder':'')+'" data-state="poolId" data-error-for="poolId">'+selectOptions(POOLS,state.poolId,'请选择业务活动')+'</select>'+errorSlot('poolId')+'</div></div>':'')+
     '<div class="form-row"><span class="row-label required">专区类型</span><div class="field-body type-options"><div class="radio-group">'+radio('zone-type','single','单tab专区',state.type,'data-state="type"')+radio('zone-type','multi','多tab专区',state.type,'data-state="type"')+'</div><span class="hint-inline">单tab专区：不配tab，进入后直接展示货架；多tab专区：按tab分区展示。</span></div></div>'+
     (state.type==='multi'?'<div class="form-row"><span class="row-label required">tab层级</span><div class="field-body"><div class="radio-group">'+radio('tab-depth',1,'一层',state.depth,'data-state="depth"')+radio('tab-depth',2,'两层',state.depth,'data-state="depth"')+'</div></div></div>':'')+
-    (state.type==='single'?'<div class="form-row"><span class="row-label required">支持游戏</span><div class="field-body">'+supportGamesFields()+'</div></div>':state.depth===1?'<div class="form-row"><span class="row-label">全局展示</span><div class="field-body">'+globalOneFields()+'<div class="hint">对本专区所有tab生效；号池决定下方tab可选的号池规则。</div></div></div>':'')+
+    (state.type==='single'?'<div class="form-row"><span class="row-label required">支持游戏</span><div class="field-body">'+supportGamesFields()+'</div></div>':state.depth===1?'<div class="form-row"><span class="row-label">全局展示</span><div class="field-body">'+globalOneFields()+'<div class="hint">对本专区所有tab生效；业务活动决定下方tab可选的号池规则。</div></div></div>':'')+
     (state.type==='multi'?renderTabSection():'<div class="section-divider"></div>')+
     (one?'':'<div class="form-row" id="headerRow"><span class="row-label">头图</span><div class="field-body"><div class="head-uploads'+(two?' uploads-disabled':'')+'">'+
       HEADER_FIELDS.map(([key,label])=>uploadBox('header',key,label,state.headers[key],'',two,true)).join('')+
@@ -963,12 +963,12 @@ function renderPreview(resetScroll=false){
     restoreScroll(pcScrollEl,pcOffsets);ensureSelectedVisible(pcScrollEl);
   }
   const ruleNames=context.rules.map(id=>{const rule=pool&&pool.rules.find(r=>r.id===id);return rule?rule.name:id;});
-  const poolLabel=pool?pool.name+'（号池:'+pool.id+'）':'号池未选择';
+  const poolLabel=pool?pool.name+'（号池:'+pool.id+'）':'业务活动未选择';
   const pcHeaderNote=previewDevice==='pc'?(two?'PC端头图：两层tab下不生效':state.type==='multi'&&state.depth===1?'PC端头图：读取当前tab「'+tabName(activeTop())+'」独立PC官网头图':'PC端头图：读取专区统一PC官网头图'):'';
-  $('previewContext').innerHTML='<div class="context-title"><strong>当前展示条件</strong><span>'+(pool?'号池 '+pool.id+' · 命中 '+shelves.length+' / '+pool.shelves.length+' 条':'尚未选择号池')+'</span></div>'+
+  $('previewContext').innerHTML='<div class="context-title"><strong>当前展示条件</strong><span>'+(pool?'号池 '+pool.id+' · 命中 '+shelves.length+' / '+pool.shelves.length+' 条':'尚未选择业务活动')+'</span></div>'+
     '<div class="context-chips"><span class="context-chip">'+esc(game?game.name:'游戏未确定')+'</span><span class="context-chip">'+esc(price?price.name+'价格':'价格类型未确定')+'</span><span class="context-chip">'+esc(poolLabel)+'</span></div>'+
     (ruleNames.length?'<div class="context-rules">'+(two?'二级tab号池规则：':'号池规则：')+esc(ruleNames.join(' ∩ '))+'</div>':'')+
-    (two?'<div class="context-rules">一级tab号池：'+esc(poolLabel)+'</div>':'')+
+    (two?'<div class="context-rules">一级tab业务活动：'+esc(poolLabel)+'</div>':'')+
     (pcHeaderNote?'<div class="context-rules">'+esc(pcHeaderNote)+'</div>':'');
 }
 function captureScroll(root){
@@ -1002,7 +1002,7 @@ function renderAll(resetScroll=false){
 function validateState(){
   const result=[];
   const add=(key,message,topId='',tabId='')=>result.push({key,message,topId,tabId});
-  if(!(state.type==='multi'&&state.depth===2)&&!state.poolId)add('poolId','请选择业务活动');
+  if(state.type==='single'&&!state.poolId)add('poolId','请选择业务活动');
   if(state.type==='single'){
     const rows=Array.isArray(state.supportGames)?state.supportGames:[];
     if(!rows.length)add('supportGames.count','至少配置1行支持游戏');
@@ -1017,7 +1017,7 @@ function validateState(){
     });
     return result;
   }
-  if(state.depth===1&&!state.global.poolId)add('global.poolId','请选择号池');
+  if(state.depth===1&&!state.global.poolId)add('global.poolId','请选择业务活动');
   if(state.tabs.length<1||state.tabs.length>10)add('tabs.count','每层须有1—10个tab');
   const checkTab=(tab,parent=null)=>{
     const topId=parent?parent.id:tab.id;
@@ -1033,7 +1033,7 @@ function validateState(){
   sorted(state.tabs).forEach(top=>{
     checkTab(top);
     if(state.depth===2){
-      if(!top.poolId)add(top.id+'.poolId','请选择号池',top.id,top.id);
+      if(!top.poolId)add(top.id+'.poolId','请选择业务活动',top.id,top.id);
       if(top.children.length<1||top.children.length>10)add(top.id+'.count','每层须有1—10个tab',top.id,top.id);
       sorted(top.children).forEach(child=>checkTab(child,top));
     }
@@ -1153,11 +1153,11 @@ function confirmCopy(){
   if(copies.length)state.selectedChildren[target.id]=copies[0].id;
   reconcileEquipment();lastConfirmed=false;$('copyDialog').close();renderAll();
   const suffix=source.children.length>available?'；超过10个的部分已截断':'';
-  toast('已复制 '+copies.length+' 个二级tab'+(cleared?'，已清空 '+cleared+' 个不属于当前号池的号池规则':'')+suffix);
+  toast('已复制 '+copies.length+' 个二级tab'+(cleared?'，已清空 '+cleared+' 个不属于当前业务活动的号池规则':'')+suffix);
 }
 function showPoolNotice(topId,count){
   if(!count)return;
-  poolNotices[topId]='已清空 '+count+' 个二级tab中不属于该号池的号池规则';
+  poolNotices[topId]='已清空 '+count+' 个二级tab中不属于该业务活动的号池规则';
   if(poolNoticeTimers.has(topId))clearTimeout(poolNoticeTimers.get(topId));
   poolNoticeTimers.set(topId,setTimeout(()=>{delete poolNotices[topId];poolNoticeTimers.delete(topId);renderAll();},3200));
 }
