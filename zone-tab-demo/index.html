@@ -685,7 +685,7 @@ function tabForm(tab,parent=null){
       (!game?'<span class="hint-inline">确定游戏后可选</span>':'')+'</div>'+
       (tab.iconMode==='upload'?'<div class="icon-picker">'+uploadBox('tab','iconData','tab图标',tab.iconData,id)+'<span class="hint-inline">本地选择图片，支持预览</span></div>':'')+
       (tab.iconMode==='equipment'&&gameData?'<div class="icon-picker">'+(tabIcon(tab,parent)?'<img class="equip-preview" src="'+esc(tabIcon(tab,parent))+'" alt="所选装备">':'<span class="icon-empty">'+icon('grid',20)+'</span>')+
-      searchableSelect({id:'field-'+id+'-equipment',scope:'tab',key:'equipment',tabId:id,options:gameData.equipment.map((name,i)=>({id:String(i),name,icon:equipmentImage(game,i)})),value:tab.equipment,placeholder:'请选择'+gameData.name+'装备',searchPlaceholder:'输入关键词搜索'+gameData.name+'装备'})+'</div>':'')+
+      searchableSelect({id:'field-'+id+'-equipment',scope:'tab',key:'equipment',tabId:id,options:gameData.equipment.map((name,i)=>({id:String(i),name,icon:equipmentImage(game,i)})),value:tab.equipment,placeholder:'请选择'+gameData.name+'装备',searchPlaceholder:'请输入关键词搜索'})+'</div>':'')+
     '</div></div>'+
     (!parent?'<div class="tab-small-row"><span class="tab-small-label">tab背景图</span><div class="background-row">'+uploadBox('tab','background','tab背景图',tab.background,id)+'<span class="hint-inline">选填，作为选中tab的底色块</span></div></div>':'')+
     '<div class="tab-small-row"><span class="tab-small-label">展示规则</span><div>'+ruleFields('tab',tab,parent)+(isLeaf?errorSlot(id+'.conditions'):'')+'</div></div>'+
