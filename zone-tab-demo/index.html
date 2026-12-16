@@ -478,13 +478,15 @@ function makeTab(ordinal=1,options={}){
 }
 function tabBg(tab,channel){return (tab&&tab.backgrounds&&tab.backgrounds[channel])||'';}
 function sorted(tabs){return tabs.slice().sort((a,b)=>{
-  const score=(t)=>t.priority!==''&&Number.isFinite(Number(t.priority))?Number(t.priority):Infinity;
-  return score(a)-score(b)||a.created-b.created;
+  const score=(t)=>t.priority!==''&&Number.isFinite(Number(t.priority))?Number(t.priority):-Infinity;
+  const sa=score(a),sb=score(b);
+  return (sa===sb?0:sb-sa)||a.created-b.created;
 });}
 function sortedSupportGames(){
   return (state.supportGames||[]).map((row,index)=>Object.assign({index},row)).sort((a,b)=>{
-    const score=(row)=>row.priority!==''&&Number.isFinite(Number(row.priority))?Number(row.priority):Infinity;
-    return score(a)-score(b)||a.index-b.index;
+    const score=(row)=>row.priority!==''&&Number.isFinite(Number(row.priority))?Number(row.priority):-Infinity;
+    const sa=score(a),sb=score(b);
+    return (sa===sb?0:sb-sa)||a.index-b.index;
   });
 }
 const tabName=(t)=>t.name.trim()||('Tab '+t.ordinal);
@@ -561,25 +563,25 @@ function loadExample(which,notify=true){
   if(which==='single'){
     state.pageName='顶级豪车载具';state.poolId='1120';
     state.supportGames=[
-      {game:'hp',priority:'1',price:'hour'},
+      {game:'hp',priority:'3',price:'hour'},
       {game:'wz',priority:'2',price:'day'},
-      {game:'cf',priority:'3',price:'night'}
+      {game:'cf',priority:'1',price:'night'}
     ];state.singleSelectedGame='hp';
   }else if(which==='one'){
     state.pageName='满级特效枪';state.poolId='1121';state.type='multi';state.depth=1;state.lastMultiDepth=1;
     state.global.game='hp';state.global.price='hour';state.global.poolId='1121';
     const bgSet=(url)=>({pc:url,client:url,mobile:url});
-    state.tabs=GAMES[1].equipment.map((name,i)=>makeTab(i+1,{name,priority:String(i+1),iconMode:'equipment',equipment:String(i),equipmentGame:'hp',rule:'gun-'+i,backgrounds:i===0?bgSet(pinkBackground):i===1?bgSet(blueBackground):i===2?bgSet(goldBackground):{}}));
+    state.tabs=GAMES[1].equipment.map((name,i)=>makeTab(i+1,{name,priority:String(GAMES[1].equipment.length-i),iconMode:'equipment',equipment:String(i),equipmentGame:'hp',rule:'gun-'+i,backgrounds:i===0?bgSet(pinkBackground):i===1?bgSet(blueBackground):i===2?bgSet(goldBackground):{}}));
   }else if(which==='two'){
     state.pageName='套餐专区';state.poolId='1102';state.type='multi';state.depth=2;state.lastMultiDepth=2;
     state.global={game:'',price:'',poolId:'',rule:''};
     const bgSet=(url)=>({pc:url,client:url,mobile:url});
-    state.tabs=[['包天玩','day','1103'],['包夜玩','night','1104'],['10小时随心租','ten','1105']].map(([name,price,poolId],i)=>{
+    state.tabs=[['包天玩','day','1103'],['包夜玩','night','1104'],['10小时随心租','ten','1105']].map(([name,price,poolId],i,arr)=>{
       const pool=poolById(poolId);
-      const top=makeTab(i+1,{name,price,priority:String(i+1),poolId,iconMode:i===0?'upload':'none',iconData:i===0?sunImage:'',backgrounds:i===0?bgSet(goldBackground):i===1?bgSet(nightBackground):{}});
+      const top=makeTab(i+1,{name,price,priority:String(arr.length-i),poolId,iconMode:i===0?'upload':'none',iconData:i===0?sunImage:'',backgrounds:i===0?bgSet(goldBackground):i===1?bgSet(nightBackground):{}});
       top.children=packageRuleGames.map(([game,label],j)=>{
         const rule=pool.rules.find(item=>item.game===game&&item.name==='规则-'+priceById(price).name+label);
-        return makeTab(j+1,{name:label,priority:String(j+1),game,rule:rule?rule.id:'',iconMode:game==='wz'?'equipment':'none',equipment:game==='wz'?'0':'',equipmentGame:game});
+        return makeTab(j+1,{name:label,priority:String(packageRuleGames.length-j),game,rule:rule?rule.id:'',iconMode:game==='wz'?'equipment':'none',equipment:game==='wz'?'0':'',equipmentGame:game});
       });
       return top;
     });
@@ -637,7 +639,7 @@ function supportGamesFields(){
   state.supportGames=rows;
   return '<div class="support-list"><div class="support-head"><span>游戏</span><span>优先级</span><span>价格类型</span><span>操作</span></div>'+rows.map((row,index)=>
     '<div class="support-row" data-support-row="'+index+'">'+
-      '<div class="support-cell"><select id="support-'+index+'-game" class="select-input'+(!row.game?' placeholder':'')+'" data-support-field="game" data-support-index="'+index+'" data-error-for="support.'+index+'.game">'+supportGameOptions(row.game,index)+'</select>'+errorSlot('support.'+index+'.game')+'</div>'+      '<div class="support-cell"><input id="support-'+index+'-priority" class="text-input" type="number" min="1" max="100" step="1" placeholder="1—100" value="'+esc(row.priority)+'" data-support-field="priority" data-support-index="'+index+'" data-error-for="support.'+index+'.priority">'+errorSlot('support.'+index+'.priority')+'</div>'+      '<div class="support-cell"><select id="support-'+index+'-price" class="select-input'+(!row.price?' placeholder':'')+'" data-support-field="price" data-support-index="'+index+'" data-error-for="support.'+index+'.price">'+selectOptions(PRICES.map(p=>({id:p.id,name:p.name+'价格'})),row.price,'请选择价格类型')+'</select>'+errorSlot('support.'+index+'.price')+'</div>'+      '<div class="support-actions"><button type="button" class="support-action add" data-action="add-support" data-support-index="'+index+'" aria-label="在此行下方新增支持游戏">⊕</button><button type="button" class="support-action remove" data-action="remove-support" data-support-index="'+index+'" aria-label="删除支持游戏"'+(rows.length<=1?' disabled':'')+'>⊖</button></div>'+    '</div>').join('')+errorSlot('supportGames.count')+'<div class="hint">进入专区后按游戏切换展示货架，优先级数字越小越靠前。</div></div>';
+      '<div class="support-cell"><select id="support-'+index+'-game" class="select-input'+(!row.game?' placeholder':'')+'" data-support-field="game" data-support-index="'+index+'" data-error-for="support.'+index+'.game">'+supportGameOptions(row.game,index)+'</select>'+errorSlot('support.'+index+'.game')+'</div>'+      '<div class="support-cell"><input id="support-'+index+'-priority" class="text-input" type="number" min="1" max="100" step="1" placeholder="1—100" value="'+esc(row.priority)+'" data-support-field="priority" data-support-index="'+index+'" data-error-for="support.'+index+'.priority">'+errorSlot('support.'+index+'.priority')+'</div>'+      '<div class="support-cell"><select id="support-'+index+'-price" class="select-input'+(!row.price?' placeholder':'')+'" data-support-field="price" data-support-index="'+index+'" data-error-for="support.'+index+'.price">'+selectOptions(PRICES.map(p=>({id:p.id,name:p.name+'价格'})),row.price,'请选择价格类型')+'</select>'+errorSlot('support.'+index+'.price')+'</div>'+      '<div class="support-actions"><button type="button" class="support-action add" data-action="add-support" data-support-index="'+index+'" aria-label="在此行下方新增支持游戏">⊕</button><button type="button" class="support-action remove" data-action="remove-support" data-support-index="'+index+'" aria-label="删除支持游戏"'+(rows.length<=1?' disabled':'')+'>⊖</button></div>'+    '</div>').join('')+errorSlot('supportGames.count')+'<div class="hint">进入专区后按游戏切换展示货架，优先级数字越大越靠前。</div></div>';
 }
 function globalOneFields(){
   const global=state.global||{};
@@ -677,8 +679,7 @@ function tabStrip(tabs,selectedId,level,parent=null){
       (tab.id===selectedId&&tabs.length>1?'<button type="button" class="tab-close" data-action="delete-tab" data-tab-id="'+tab.id+'" aria-label="删除'+esc(tabName(tab))+'">×</button>':'')+
       (tabHasError(tab)?'<i class="tab-error-dot" aria-label="配置待完善"></i>':'')+'</div>').join('')+
     '</div><button type="button" class="tab-add" data-action="add-tab" data-level="'+level+'" data-parent-id="'+(parent?parent.id:'')+'"'+(tabs.length>=10?' disabled':'')+' title="'+(tabs.length>=10?'本层最多10个tab':'新增'+(level===2?'二级':'一级')+'tab')+'" aria-label="新增'+(level===2?'二级':'一级')+'tab">+</button>'+
-    '<span class="tab-count">'+tabs.length+'/10</span>'+
-    (level===2?'<button type="button" class="copy-link" data-action="open-copy"'+(state.tabs.length<2?' disabled':'')+'>从其他一级tab复制</button>':'')+'</div>';
+    '<span class="tab-count">'+tabs.length+'/10</span></div>';
 }
 const EQUIP_SIZES=[[200,200],[240,240],[180,180],[320,180],[200,200],[256,256],[160,160],[200,200],[300,180],[240,240]];
 function equipmentResolution(game,index){
@@ -716,7 +717,7 @@ function tabForm(tab,parent=null){
 }
 function renderTabSection(){
   const top=activeTop();
-  return '<section class="tab-section" id="tabSection"><div class="section-heading"><h3 class="required">Tab配置</h3><span>数字越小越靠前 · 同优先级按创建顺序</span></div>'+
+  return '<section class="tab-section" id="tabSection"><div class="section-heading"><h3 class="required">Tab配置</h3><span>数字越大越靠前 · 同优先级按创建顺序</span></div>'+
     errorSlot('tabs.count')+'<div class="tabs-shell"><div id="topTabStrip">'+tabStrip(state.tabs,top.id,1)+'</div>'+tabForm(top)+
     (state.depth===2?'<div class="child-container">'+errorSlot(top.id+'.count')+'<div id="childTabStrip">'+tabStrip(top.children,activeChild(top).id,2,top)+'</div>'+tabForm(activeChild(top),top)+'</div>':'')+'</div></section>';
 }
@@ -1278,8 +1279,9 @@ function handleField(element,isComposing=false){
 
 function addSupport(index){
   const rows=state.supportGames||[];
-  const maxPriority=Math.max(0,...rows.map(row=>Number(row.priority)).filter(Number.isFinite));
-  rows.splice(index+1,0,{game:'',priority:String(Math.min(100,maxPriority+1)),price:''});
+  const nums=rows.map(row=>Number(row.priority)).filter(Number.isFinite);
+  const nextPriority=nums.length?Math.max(1,Math.min(...nums)-1):1;
+  rows.splice(index+1,0,{game:'',priority:String(nextPriority),price:''});
   state.supportGames=rows;lastConfirmed=false;renderAll();
 }
 function removeSupport(index){
