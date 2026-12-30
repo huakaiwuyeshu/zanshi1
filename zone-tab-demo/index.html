@@ -330,12 +330,12 @@ function carImage(hue=263){
   return svgURL('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 0 200 160"><defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="hsl('+hue+',70%,84%)"/><stop offset="1" stop-color="hsl('+hue+',45%,48%)"/></linearGradient></defs><ellipse cx="101" cy="133" rx="85" ry="9" fill="#6e447a" opacity=".12"/><path d="m21 89 23-10 20-31q7-9 20-9h43q10 0 17 9l22 33 19 11 3 28H14l3-22z" fill="url(#c)" stroke="#ffffff85" stroke-width="2"/><path d="m57 78 17-29h49l24 29z" fill="#463952"/><path d="m78 49-8 29h32V49z" fill="#c4b7db"/><path d="M105 49v29h34l-20-29z" fill="#e7ddf5"/><path d="M17 94h28l8 11H17M153 94h29v11h-36" fill="#fff3ce"/><path d="M57 114h91" stroke="#62477e" stroke-width="5" stroke-linecap="round"/><rect x="27" y="116" width="25" height="20" rx="7" fill="#44374e"/><rect x="150" y="116" width="25" height="20" rx="7" fill="#44374e"/><path d="m54 85 94-1" stroke="white" stroke-opacity=".65" stroke-width="2"/></svg>');
 }
 const POOLS = [
-  {id:'1120',name:'和平精英-游戏专区-顶级豪车【号池:1120】',rules:[
+  {id:'1120',name:'和平精英-游戏专区-顶级豪车【号池:1120】',poolMode:'normal',rules:[
     {id:'car-luxury',name:'规则-顶级豪车'},{id:'car-dream',name:'规则-梦幻载具'},{id:'car-rare',name:'规则-稀有跑车'},
     {id:'car-pink',name:'规则-粉装套装'},{id:'car-vip',name:'规则-人气优选'},{id:'car-new',name:'规则-新上好号'},
     {id:'car-low',name:'规则-0-8元'},{id:'car-high',name:'规则-8元以上'}],shelves:[]},
-  {id:'1121',name:'和平精英-游戏专区-满级特效枪【号池:1121】',rules:GAMES[1].equipment.map((name,i)=>({id:'gun-'+i,name:'规则-'+name})).concat([{id:'gun-low',name:'规则-0-8元'},{id:'gun-vip',name:'规则-高配优选'}]),shelves:[]},
-  {id:'1102',name:'套餐专区-包天包夜随心租【号池:1102】',rules:[],shelves:[]}
+  {id:'1121',name:'和平精英-游戏专区-满级特效枪【号池:1121】',poolMode:'multi',rules:GAMES[1].equipment.map((name,i)=>({id:'gun-'+i,name:'规则-'+name})).concat([{id:'gun-low',name:'规则-0-8元'},{id:'gun-vip',name:'规则-高配优选'}]),shelves:[]},
+  {id:'1102',name:'套餐专区-包天包夜随心租【号池:1102】',poolMode:'normal',rules:[],shelves:[]}
 ];
 const poolById=(id)=>POOLS.find(p=>p.id===id);
 const packageCombinations=[
@@ -389,8 +389,8 @@ for(let i=0;i<60;i++){
   POOLS[2].shelves.push(item);
 }
 // 两层 tab 示例使用独立的套餐号池；每条规则都准备三条以上对应价格类型的货架，便于预览和搜索联调。
-function addPackagePool(id,name,price,ruleSpecs){
-  const pool={id,name,rules:ruleSpecs.map((spec,index)=>({id:id+'-rule-'+index,name:'规则-'+spec.label,game:spec.game,price:spec.price||price})),shelves:[]};
+function addPackagePool(id,name,price,ruleSpecs,poolMode='multi'){
+  const pool={id,name,poolMode,rules:ruleSpecs.map((spec,index)=>({id:id+'-rule-'+index,name:'规则-'+spec.label,game:spec.game,price:spec.price||price})),shelves:[]};
   ruleSpecs.forEach((spec,ruleIndex)=>{
     for(let i=0;i<3;i++){
       const item=makeShelf(id,spec.game,ruleIndex*3+i,spec.price||price,(ruleIndex+i)%10,'equipment');
@@ -421,17 +421,18 @@ addPackagePool('1106','小时畅玩精选号池【号池:1106】','hour',[
   ...packageRuleGames.map(([game,label])=>({game,label:'小时'+label})),
   {game:'wz',label:'小时王者高配'},{game:'hp',label:'小时和平高配'},{game:'cf',label:'小时穿越高配'},
   {game:'ww',label:'小时无畏高配'},{game:'lol',label:'小时联盟高配'},{game:'hp',label:'小时人气优选'}
-]);
+],'normal');
 addPackagePool('1107','周租高配号池【号池:1107】','week',[
   ...packageRuleGames.map(([game,label])=>({game,label:'周租'+label})),
   {game:'wz',label:'周租王者高配'},{game:'hp',label:'周租和平高配'},{game:'cf',label:'周租穿越高配'},
   {game:'ww',label:'周租无畏高配'},{game:'lol',label:'周租联盟高配'},{game:'wz',label:'周租全英雄'}
-]);
+],'normal');
 addPackagePool('1108','会员专享活动号池【号池:1108】','special',[
   ...packageRuleGames.map(([game,label])=>({game,label:'特惠'+label})),
   {game:'wz',label:'特惠王者高配'},{game:'hp',label:'特惠和平高配'},{game:'cf',label:'特惠穿越高配'},
   {game:'ww',label:'特惠无畏高配'},{game:'lol',label:'特惠联盟高配'},{game:'hp',label:'特惠人气优选'}
-]);
+],'normal');
+const SINGLE_POOLS=POOLS.filter(p=>p.poolMode==='normal');
 const DEVICES=['全部','安卓-普通版','安卓-极速版','安卓-应用市场版','PC站-官网','客户端-官网','PC站-全部','M站-全部','客户端-全部','安卓APP-全部'];
 // 单 tab 示例需要覆盖三种价格类型；补充明确命中的假货架，方便预览和回归检查。
 [['hp','day'],['wz','day'],['cf','night']].forEach(([game,price],group)=>{
@@ -735,7 +736,7 @@ function renderEditor(){
   const two=state.type==='multi'&&state.depth===2,one=state.type==='multi'&&state.depth===1;
   $('formContent').innerHTML=
     '<div class="form-row"><label class="row-label" for="pageName">页面名称</label><div class="field-body"><input class="text-input" id="pageName" data-state="pageName" value="'+esc(state.pageName)+'" placeholder="请输入页面名称" autocomplete="off" data-error-for="pageName">'+errorSlot('pageName')+'</div></div>'+
-    (state.type==='single'?'<div class="form-row"><label class="row-label required" for="poolId">业务活动</label><div class="field-body"><select id="poolId" class="select-input'+(!state.poolId?' placeholder':'')+'" data-state="poolId" data-error-for="poolId">'+selectOptions(POOLS,state.poolId,'请选择业务活动')+'</select>'+errorSlot('poolId')+'</div></div>':'')+
+    (state.type==='single'?'<div class="form-row"><label class="row-label required" for="poolId">业务活动</label><div class="field-body"><select id="poolId" class="select-input'+(!state.poolId?' placeholder':'')+'" data-state="poolId" data-error-for="poolId">'+selectOptions(SINGLE_POOLS,state.poolId,'请选择业务活动')+'</select>'+errorSlot('poolId')+'<div class="hint">单tab模式下仅支持选择普通模式号池对应的业务活动。</div></div></div>':'')+
     '<div class="form-row"><span class="row-label required">专区类型</span><div class="field-body type-options"><div class="radio-group">'+radio('zone-type','single','单tab专区',state.type,'data-state="type"')+radio('zone-type','multi','多tab专区',state.type,'data-state="type"')+'</div><span class="hint-inline">单tab专区：不配tab，进入后直接展示货架；多tab专区：按tab分区展示。</span></div></div>'+
     (state.type==='multi'?'<div class="form-row"><span class="row-label required">tab层级</span><div class="field-body"><div class="radio-group">'+radio('tab-depth',1,'一层',state.depth,'data-state="depth"')+radio('tab-depth',2,'两层',state.depth,'data-state="depth"')+'</div></div></div>':'')+
     (state.type==='single'?'<div class="form-row"><span class="row-label required">支持游戏</span><div class="field-body">'+supportGamesFields()+'</div></div>':state.depth===1?'<div class="form-row"><span class="row-label">全局展示</span><div class="field-body">'+globalOneFields()+'<div class="hint">对本专区所有tab生效；业务活动决定下方tab可选的号池规则。</div></div></div>':'')+
